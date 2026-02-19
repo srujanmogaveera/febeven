@@ -1,0 +1,131 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 68px;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 10%, rgba(0, 0, 0, 0));
+}
+
+.navbar.scrolled {
+    background-color: var(--background-color);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4%;
+    /* Responsive padding */
+    height: 100%;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-logo {
+    color: var(--primary-color);
+    font-size: 25px;
+    /* Or use an image */
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 25px;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar-links li a {
+    color: #e5e5e5;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.navbar-links li a:hover {
+    color: #b3b3b3;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.search-icon {
+    cursor: pointer;
+}
+
+.profile-menu {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.profile-icon {
+    border-radius: 4px;
+    /* Netflix uses square avatars mostly */
+}
+
+/* Dropdown */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    display: none;
+    width: 180px;
+    margin-top: 10px;
+    /* Gap */
+}
+
+.profile-menu:hover .dropdown {
+    display: block;
+}
+
+.dropdown button {
+    background: transparent;
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.dropdown button:hover {
+    text-decoration: underline;
+}
+
+.dropdown::before {
+    /* Triangle arrow */
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 5px;
+    border-width: 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent white transparent;
+    /* Simplified */
+}
+
+
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+        /* Hide on mobile for now or make hamburger */
+    }
+}
